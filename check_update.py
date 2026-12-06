@@ -39,7 +39,7 @@ sorted_releases = sorted(
     (
         x
         for x in jetbrains_repo.get_releases()[:10]
-        if x.name.startswith(product_release_prefix)
+        if x.name.startswith(product_release_prefix) and "-rc-" not in x.name
     ),
     key=lambda x: x.name,
     reverse=True,
